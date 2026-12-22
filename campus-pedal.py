@@ -74,15 +74,67 @@ def bicycle_menu():
 # ---------------- CUSTOMER MANAGEMENT ----------------
 
 def register_customer():
-    print("Not implemented yet.")
+    customer_id = input("Enter customer ID: ").strip()
+
+    if not customer_id:
+        print("Customer ID cannot be empty.")
+        return
+
+    if any(c["id"] == customer_id for c in customers):
+        print("Customer ID already exists.")
+        return
+
+    name = input("Enter customer name: ").strip()
+    phone = input("Enter phone number: ").strip()
+
+    if not name or not phone:
+        print("Name and phone number are required.")
+        return
+
+    customer = {
+        "id": customer_id,
+        "name": name,
+        "phone": phone
+    }
+
+    customers.append(customer)
+
+    print("Customer registered successfully.")
 
 
 def view_customers():
-    print("Not implemented yet.")
+    if not customers:
+        print("No customers registered.")
+        return
+
+    print("\n--- Customer List ---")
+
+    for customer in customers:
+        print(
+            f"ID: {customer['id']} | "
+            f"Name: {customer['name']} | "
+            f"Phone: {customer['phone']}"
+        )
 
 
 def customer_menu():
-    print("Not implemented yet.")
+    while True:
+        print("\n--- Customer Management ---")
+        print("1. Register customer")
+        print("2. View customers")
+        print("0. Back")
+
+        choice = input("Choose: ").strip()
+
+        if choice == "1":
+            register_customer()
+        elif choice == "2":
+            view_customers()
+        elif choice == "0":
+            break
+        else:
+            print("Invalid choice.")
+
 
 
 # ---------------- BICYCLE RENTAL ----------------
