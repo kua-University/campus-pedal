@@ -140,7 +140,58 @@ def customer_menu():
 # ---------------- BICYCLE RENTAL ----------------
 
 def rent_bicycle():
-    print("Not implemented yet.")
+    global next_rental_id
+
+    customer_id = input("Enter customer ID: ").strip()
+
+    customer = next(
+        (c for c in customers if c["id"] == customer_id),
+        None
+    )
+
+    if customer is None:
+        print("Customer not found.")
+        return
+
+    available = [b for b in bicycles if b["status"] == "Available"]
+
+    if not available:
+        print("No bicycles available.")
+        return
+
+    view_bicycles()
+
+    try:
+        bicycle_id = int(input("Enter bicycle ID to rent: "))
+    except ValueError:
+        print("Invalid bicycle ID.")
+        return
+
+    bike = next(
+        (b for b in bicycles
+         if b["id"] == bicycle_id and b["status"] == "Available"),
+        None
+    )
+
+    if bike is None:
+        print("Bicycle not found or already rented.")
+        return
+
+    rental = {
+        "id": next_rental_id,
+        "bicycle_id": bicycle_id,
+        "customer_id": customer_id,
+        "rented_at": datetime.now(),
+        "returned_at": None
+    }
+
+    rentals.append(rental)
+    next_rental_id += 1
+
+    bike["status"] = "Rented"
+
+    print("Bicycle rented successfully!")
+
 
 
 # ---------------- BICYCLE RETURN ----------------
