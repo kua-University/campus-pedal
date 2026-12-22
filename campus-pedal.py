@@ -17,15 +17,58 @@ next_rental_id = 1
 # ---------------- BICYCLE MANAGEMENT ----------------
 
 def add_bicycle():
-    print("Not implemented yet.")
+    global next_bicycle_id
+
+    model = input("Enter bicycle model: ").strip()
+
+    if not model:
+        print("Model cannot be empty.")
+        return
+
+    bicycle = {
+        "id": next_bicycle_id,
+        "model": model,
+        "status": "Available"
+    }
+
+    bicycles.append(bicycle)
+    next_bicycle_id += 1
+
+    print("Bicycle added successfully.")
 
 
 def view_bicycles():
-    print("Not implemented yet.")
+    if not bicycles:
+        print("No bicycles registered.")
+        return
+
+    print("\n--- Bicycle List ---")
+
+    for bike in bicycles:
+        print(
+            f"ID: {bike['id']} | "
+            f"Model: {bike['model']} | "
+            f"Status: {bike['status']}"
+        )
 
 
 def bicycle_menu():
-    print("Not implemented yet.")
+    while True:
+        print("\n--- Bicycle Management ---")
+        print("1. Add bicycle")
+        print("2. View bicycles")
+        print("0. Back")
+
+        choice = input("Choose: ").strip()
+
+        if choice == "1":
+            add_bicycle()
+        elif choice == "2":
+            view_bicycles()
+        elif choice == "0":
+            break
+        else:
+            print("Invalid choice.")
 
 
 # ---------------- CUSTOMER MANAGEMENT ----------------
