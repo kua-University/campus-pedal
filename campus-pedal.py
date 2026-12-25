@@ -136,7 +136,6 @@ def customer_menu():
             print("Invalid choice.")
 
 
-
 # ---------------- BICYCLE RENTAL ----------------
 
 def rent_bicycle():
@@ -193,11 +192,62 @@ def rent_bicycle():
     print("Bicycle rented successfully!")
 
 
-
 # ---------------- BICYCLE RETURN ----------------
 
 def return_bicycle():
-    print("Not implemented yet.")
+
+    if not rentals:
+        print("No rental records found.")
+        return
+
+    try:
+        rental_id = int(input("Enter rental ID: "))
+    except ValueError:
+        print("Invalid rental ID. Please enter a number.")
+        return
+
+    # Find an active rental
+    rental = next(
+        (r for r in rentals
+         if r["id"] == rental_id and r["returned_at"] is None),
+        None
+    )
+
+    if rental is None:
+        print("Active rental not found.")
+        return
+
+    # Find the bicycle
+    bicycle = next(
+        (b for b in bicycles if b["id"] == rental["bicycle_id"]),
+        None
+    )
+
+    if bicycle is None:
+        print("Bicycle not found. Return cancelled.")
+        return
+
+    return_time = datetime.now()
+    duration = return_time - rental["rented_at"]
+
+    if duration.total_seconds() < 0:
+        print("Invalid rental time. Return cancelled.")
+        return
+
+    # Calculate fee: 10 ETB per started hour
+    hours = max(1, math.ceil(duration.total_seconds() / 3600))
+    fee = hours * HOURLY_RATE
+
+    # Update rental and bicycle
+    rental["returned_at"] = return_time
+    bicycle["status"] = "Available"
+
+    print("\n--- Bicycle Return Successful ---")
+    print(f"Rental ID: {rental_id}")
+    print(f"Bicycle: {bicycle['model']}")
+    print(f"Returned at: {return_time}")
+    print(f"Rental duration: {duration}")
+    print(f"Rental fee: {fee} ETB")
 
 
 # ---------------- RENTAL FEE ----------------
