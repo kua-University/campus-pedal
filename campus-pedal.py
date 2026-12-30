@@ -249,29 +249,6 @@ def return_bicycle():
     print(f"Rental duration: {duration}")
     print(f"Rental fee: {fee} ETB")
 
-
-# ---------------- RENTAL FEE ----------------
-
-def calculate_fee(rental):
-    print("Not implemented yet.")
-
-
-def fee_menu():
-    print("Not implemented yet.")
-
-
-# ---------------- RENTAL RECORDS ----------------
-
-def view_records():
-    print("Not implemented yet.")
-
-
-# ---------------- DASHBOARD ----------------
-
-def dashboard():
-    print("Not implemented yet.")
-
-
 # ---------------- MAIN MENU ----------------
 
 def main():
